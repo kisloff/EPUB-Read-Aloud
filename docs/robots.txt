@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://epub-read-aloud.agents1440.com/sitemap.xml
