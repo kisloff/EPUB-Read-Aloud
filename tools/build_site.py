@@ -10,15 +10,17 @@ Inputs : RoboReader/site/mockups/{epub.html,epub-privacy.html,shared.css}
 Outputs: docs/index.html, docs/privacy/, docs/en-us/privacy/, docs/shared.css,
          docs/assets/.  docs/CNAME, docs/he/ and docs/en-us/support/ are not touched.
 """
-import pathlib, re, shutil, sys
+import hashlib, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 RR = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "RoboReader"
 SITE, DOCS = RR / "site", HERE / "docs"
 MAIN = "https://agents1440.com/"
 
+VER = hashlib.md5((SITE / "mockups" / "shared.css").read_bytes()).hexdigest()[:8]  # cache-bust the CSS
+
 def fix(h):
-    h = h.replace("../assets/", "/assets/").replace('href="shared.css"', 'href="/shared.css"')
+    h = h.replace("../assets/", "/assets/").replace('href="shared.css"', f'href="/shared.css?v={VER}"')
     h = (h.replace('href="epub-privacy.html"', 'href="/privacy/"')
           .replace('href="epub.html"', 'href="/"')
           .replace('href="index.html"', f'href="{MAIN}"'))
