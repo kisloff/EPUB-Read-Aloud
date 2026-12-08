@@ -52,7 +52,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:24px 0 40px;colo
 <p class="note">Your license key has also been sent to your email.</p>
 </div></main>
 <script>
-// Creem appends checkout_id, order_id, license_key… to the Success URL; the app verifies them with Creem.
+// The payment provider appends its parameters (checkout_id, license_key…) to this URL; the app verifies them.
 var target = "epubreadaloud://unlock" + window.location.search;
 document.getElementById("open").href = target;
 window.location.replace(target);
