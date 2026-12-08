@@ -1,0 +1,120 @@
+// Site analytics: Amplitude, the same project as the apps. Web events start with `site_`, except
+// the page view, which has Amplitude's standard name. No cookies. Never add this to /success: its
+// address carries license keys.
+(function () {
+  "use strict";
+  var amplitude = window.amplitude;
+  // Global Privacy Control, Do Not Track and automated browsers are not counted.
+  if (!amplitude || navigator.globalPrivacyControl || navigator.doNotTrack === "1" || navigator.webdriver) return;
+
+  // Storing an id needs consent in Europe: there, and wherever the place is unknown, nothing is
+  // stored in the browser and each page view counts as a new visitor.
+  var zone = "";
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var storesNothing = !/^(Africa|America|Antarctica|Asia|Atlantic|Australia|Indian|Pacific)\//.test(zone) ||
+    /^(Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy)|Indian\/(Reunion|Mayotte))$/.test(zone);
+
+  var options = {
+    serverZone: "US",
+    autocapture: false,
+    fetchRemoteConfig: false,
+    enableDiagnostics: false,
+    identityStorage: storesNothing ? "none" : "localStorage",
+    flushIntervalMillis: 500
+  };
+  if (storesNothing) {
+    // A storage that says it is off: the SDK keeps unsent events in memory instead.
+    options.storageProvider = {
+      isEnabled: function () { return Promise.resolve(false); },
+      get: function () { return Promise.resolve(undefined); },
+      getRaw: function () { return Promise.resolve(undefined); },
+      set: function () { return Promise.resolve(); },
+      remove: function () { return Promise.resolve(); },
+      reset: function () { return Promise.resolve(); }
+    };
+  }
+  amplitude.init("fe87816a53ab590c94b8d3ff642aba77", options);
+
+  var common = {
+    environment: location.hostname === "epub-read-aloud.agents1440.com" ? "production" : "test",
+    source: "website",
+    page_path: location.pathname
+  };
+  function track(name, properties) {
+    amplitude.track(name, Object.assign({}, common, properties));
+  }
+
+  // Page view, with where the visitor came from.
+  var view = {
+    "[Amplitude] Page Domain": location.hostname,
+    "[Amplitude] Page Location": location.origin + location.pathname,
+    "[Amplitude] Page Path": location.pathname,
+    "[Amplitude] Page Title": document.title
+  };
+  var query = new URLSearchParams(location.search);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (name) {
+    if (query.get(name)) view[name] = query.get(name);
+  });
+  try {
+    var from = new URL(document.referrer);
+    if (from.hostname !== location.hostname) {
+      view.referrer = from.origin + from.pathname;
+      view.referring_domain = from.hostname;
+    }
+  } catch (e) {}
+  track("[Amplitude] Page Viewed", view);
+
+  // Clicks: downloads, email, links.
+  function placement(link) {
+    if (link.closest("header")) return "header";
+    if (link.closest("footer")) return "footer";
+    if (link.closest(".hero")) return "hero";
+    var section = link.closest("section[id]");
+    return section ? section.id : "page";
+  }
+  function clicked(event) {
+    var link = event.target.closest && event.target.closest("a[href]");
+    if (!link || (event.type === "auxclick" && event.button !== 1)) return;
+    var download = /EPUB-Read-Aloud-(mac\.dmg|android\.apk)$/.exec(link.pathname || "");
+    if (download) {
+      track("site_download_clicked", { target_platform: download[1] === "mac.dmg" ? "mac" : "android", placement: placement(link) });
+    } else if (link.protocol === "mailto:") {
+      track("site_email_clicked", { placement: placement(link) });
+    } else if (/^https?:$/.test(link.protocol)) {
+      track("site_link_clicked", {
+        link: link.hostname === location.hostname ? link.pathname + link.hash : link.origin + link.pathname,
+        placement: placement(link)
+      });
+    }
+  }
+  document.addEventListener("click", clicked);
+  document.addEventListener("auxclick", clicked);
+
+  // Sections reached on the home page, once each per page view.
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        track("site_section_viewed", { section: entry.target.id });
+      });
+    }, { rootMargin: "0px 0px -30% 0px" });
+    document.querySelectorAll("section[id]").forEach(function (section) { observer.observe(section); });
+  }
+
+  // How far down the page, once per mark.
+  var marks = [25, 50, 75, 100];
+  function scrolled() {
+    var page = document.documentElement;
+    var reach = page.scrollHeight - innerHeight;
+    if (reach < 200) return;
+    var percent = (window.scrollY / reach) * 100;
+    while (marks.length && percent >= marks[0] - 1) track("site_scrolled", { depth_percent: marks.shift() });
+  }
+  addEventListener("scroll", scrolled, { passive: true });
+
+  addEventListener("pagehide", function () {
+    amplitude.setTransport("beacon");
+    amplitude.flush();
+  });
+})();
