@@ -1,5 +1,6 @@
-// Site analytics: Amplitude, the same project as the apps. Web events start with `site_`, except
-// the page view, which has Amplitude's standard name. No cookies. Never add this to /success: its
+// Site analytics: Amplitude, the "Agents1440 Website" project: one for the whole site, apart from the
+// apps' projects. `product` tells the products apart. Web events start with `site_`, except the page
+// view, which has Amplitude's standard name. No cookies. Never add this to /success: its
 // address carries license keys.
 (function () {
   "use strict";
@@ -33,11 +34,12 @@
       reset: function () { return Promise.resolve(); }
     };
   }
-  amplitude.init("fe87816a53ab590c94b8d3ff642aba77", options);
+  amplitude.init("6f8ee1a1313603cf95bc979768475994", options);
 
   var common = {
     environment: location.hostname === "epub-read-aloud.agents1440.com" ? "production" : "test",
     source: "website",
+    product: "epub_read_aloud",
     page_path: location.pathname
   };
   function track(name, properties) {
