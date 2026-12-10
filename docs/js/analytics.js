@@ -77,7 +77,7 @@
   function clicked(event) {
     var link = event.target.closest && event.target.closest("a[href]");
     if (!link || (event.type === "auxclick" && event.button !== 1)) return;
-    var download = /\/EPUB-Read-Aloud-[\d.-]+\.(dmg|apk)$/.exec(link.pathname || "");
+    var download = /\/(?:PDF-)?EPUB-Read-Aloud-[\d.-]+\.(dmg|apk)$/.exec(link.pathname || "");
     if (download) {
       track("site_download_clicked", { target_platform: download[1] === "dmg" ? "mac" : "android", placement: placement(link) });
     } else if (link.protocol === "mailto:") {
