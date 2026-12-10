@@ -77,9 +77,18 @@
   function clicked(event) {
     var link = event.target.closest && event.target.closest("a[href]");
     if (!link || (event.type === "auxclick" && event.button !== 1)) return;
-    var download = /\/(?:PDF-)?EPUB-Read-Aloud-[\d.-]+\.(dmg|apk)$/.exec(link.pathname || "");
+    // The file name says which build was taken: <name>-<version>-<build>.<dmg|apk>.
+    var download = /\/((?:PDF-)?EPUB-Read-Aloud-([\d.]+)-(\d+)\.(dmg|apk))$/.exec(link.pathname || "");
     if (download) {
-      track("site_download_clicked", { target_platform: download[1] === "dmg" ? "mac" : "android", placement: placement(link) });
+      var platform = download[4] === "dmg" ? "mac" : "android";
+      track("site_download_clicked", {
+        target_platform: platform,
+        artifact_version: download[2],
+        artifact_build: download[3],
+        artifact: platform + " " + download[2] + " (" + download[3] + ")",
+        file_name: download[1],
+        placement: placement(link)
+      });
     } else if (link.protocol === "mailto:") {
       track("site_email_clicked", { placement: placement(link) });
     } else if (/^https?:$/.test(link.protocol)) {
