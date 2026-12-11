@@ -5,9 +5,10 @@
 ## Facts
 - Platforms to download from the site: Mac (DMG) and Android (APK). iPhone and Mac versions are being published on the App Store.
 - EPUB: opens on Mac, iPhone and Android. The word being spoken is highlighted, the book's illustrations appear as you reach them, and your place is remembered.
-- PDF: beta, in the Mac app today; the iPhone version reads PDF too and is waiting for Apple's approval; Android opens EPUB only. Scanned pages without a text layer are not read; formulas and tables may be read incorrectly.
-- Voices: about 50 languages, depending on the voices installed. Speed 0.8× to 2×, three pitch settings. Works offline once voices are installed.
+- PDF: in the Mac app today; the iPhone version reads PDF too and is waiting for Apple's approval; Android opens EPUB only. Scanned pages without a text layer are not read; formulas and tables may be read incorrectly.
+- Voices: about 50 languages, depending on the voices installed. Speed 0.8× to 2×, three pitch settings. Works offline.
 - Price: free for 20 minutes of listening a day; 2.99 USD once for unlimited listening, on up to 3 devices. No subscription, no ads, no account.
+- A one-time purchase instead of a subscription, compared with subscription text-to-speech apps such as Speechify: books are read on the device with its own voices, and no account is needed.
 - Books protected by DRM cannot be read. Books stay on the device. Reading position does not sync between devices.
 
 ## Pages
@@ -15,6 +16,14 @@
 - [Read a PDF aloud](https://epub-read-aloud.agents1440.com/read-pdf-aloud/)
 - [Read an EPUB aloud on Android](https://epub-read-aloud.agents1440.com/read-epub-aloud-android/)
 - [Read an EPUB aloud on a Mac](https://epub-read-aloud.agents1440.com/read-epub-aloud-mac/)
+- [Speechify alternatives without a subscription](https://epub-read-aloud.agents1440.com/speechify-alternatives/)
+- [Offline EPUB readers for Mac and Android](https://epub-read-aloud.agents1440.com/offline-epub-readers/)
+- [NaturalReader alternative: pay once, listen offline](https://epub-read-aloud.agents1440.com/naturalreader-alternative/)
+- [ElevenReader alternative: pay once, listen offline](https://epub-read-aloud.agents1440.com/elevenreader-alternative/)
+- [Speech Central alternative: pay once, listen offline](https://epub-read-aloud.agents1440.com/speech-central-alternative/)
+- [LyraReader alternative for Mac and Android](https://epub-read-aloud.agents1440.com/lyrareader-alternative/)
+- [Local TTS alternative: pay once, listen offline](https://epub-read-aloud.agents1440.com/local-tts-alternative/)
+- [Aura Reader alternative: pay once, listen offline](https://epub-read-aloud.agents1440.com/aura-reader-alternative/)
 - [Support](https://epub-read-aloud.agents1440.com/support/)
 - [Privacy Policy](https://epub-read-aloud.agents1440.com/privacy/)
 - [Terms of Service](https://epub-read-aloud.agents1440.com/terms/)
