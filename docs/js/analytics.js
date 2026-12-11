@@ -27,15 +27,17 @@
   var storesNothing = !/^(Africa|America|Antarctica|Asia|Atlantic|Australia|Indian|Pacific)\//.test(zone) ||
     /^(Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy)|Indian\/(Reunion|Mayotte))$/.test(zone);
 
-  // Google Analytics, through the Tag Manager container. It sets cookies, so it is only loaded
-  // outside Europe; the opt-outs above cover it too.
+  // Google Analytics. It sets cookies, so it is only loaded outside Europe; the opt-outs above
+  // cover it too.
   if (!storesNothing && location.hostname === "epub-read-aloud.agents1440.com") {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-    var tagManager = document.createElement("script");
-    tagManager.async = true;
-    tagManager.src = "https://www.googletagmanager.com/gtm.js?id=GTM-TCPFGJXM";
-    document.head.appendChild(tagManager);
+    var gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", "G-0339DLC26V");
+    var googleTag = document.createElement("script");
+    googleTag.async = true;
+    googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-0339DLC26V";
+    document.head.appendChild(googleTag);
   }
 
   var options = {
