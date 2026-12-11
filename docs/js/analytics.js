@@ -1,12 +1,24 @@
-// Site analytics: Amplitude, the "Agents1440 Website" project: one for the whole site, apart from the
+// Site analytics: Cloudflare Web Analytics and Amplitude, the "Agents1440 Website" project: one for the whole site, apart from the
 // apps' projects. `product` tells the products apart. Web events start with `site_`, except the page
 // view, which has Amplitude's standard name. No cookies. Never add this to /success: its
 // address carries license keys.
 (function () {
   "use strict";
-  var amplitude = window.amplitude;
   // Global Privacy Control, Do Not Track and automated browsers are not counted.
-  if (!amplitude || navigator.globalPrivacyControl || navigator.doNotTrack === "1" || navigator.webdriver) return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === "1" || navigator.webdriver) return;
+
+  // Cloudflare Web Analytics: page views and load speed, no cookies. The token is public and
+  // belongs to this domain. Loaded from here so that the opt-outs above cover it too.
+  if (location.hostname === "epub-read-aloud.agents1440.com") {
+    var beacon = document.createElement("script");
+    beacon.type = "module";
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.setAttribute("data-cf-beacon", '{"token": "4a1bdf2538ce48beb2276e471e473a03"}');
+    document.head.appendChild(beacon);
+  }
+
+  var amplitude = window.amplitude;
+  if (!amplitude) return;
 
   // Storing an id needs consent in Europe: there, and wherever the place is unknown, nothing is
   // stored in the browser and each page view counts as a new visitor.
