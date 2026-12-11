@@ -36,6 +36,9 @@
     flushIntervalMillis: 500
   };
   if (storesNothing) {
+    // Our relay swaps the id for one that holds for a day, so that a visitor counts once, and keeps
+    // the IP address from Amplitude (RoboReader/Server/site-analytics-worker).
+    options.serverUrl = "https://agents1440-site-analytics.agents1440.workers.dev/2/httpapi";
     // A storage that says it is off: the SDK keeps unsent events in memory instead.
     options.storageProvider = {
       isEnabled: function () { return Promise.resolve(false); },
