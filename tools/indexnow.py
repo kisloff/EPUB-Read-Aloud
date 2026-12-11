@@ -25,7 +25,7 @@ def sitemap_urls(everything):
     pages = [(u.findtext(NS + "loc"), u.findtext(NS + "lastmod") or "")
              for u in ET.parse(DOCS / "sitemap.xml").getroot()]
     newest = max(date for _, date in pages)
-    return [loc for loc, date in pages if everything or date == newest]
+    return list(dict.fromkeys(loc for loc, date in pages if everything or date == newest))
 
 def main(args):
     key = next(p.stem for p in DOCS.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem))
