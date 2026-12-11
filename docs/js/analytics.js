@@ -1,6 +1,6 @@
-// Site analytics: Cloudflare Web Analytics and Amplitude, the "Agents1440 Website" project: one for the whole site, apart from the
+// Site analytics: Cloudflare Web Analytics, Google Analytics and Amplitude, the "Agents1440 Website" project: one for the whole site, apart from the
 // apps' projects. `product` tells the products apart. Web events start with `site_`, except the page
-// view, which has Amplitude's standard name. No cookies. Never add this to /success: its
+// view, which has Amplitude's standard name. No cookies in Europe. Never add this to /success: its
 // address carries license keys.
 (function () {
   "use strict";
@@ -26,6 +26,17 @@
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
   var storesNothing = !/^(Africa|America|Antarctica|Asia|Atlantic|Australia|Indian|Pacific)\//.test(zone) ||
     /^(Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy)|Indian\/(Reunion|Mayotte))$/.test(zone);
+
+  // Google Analytics, through the Tag Manager container. It sets cookies, so it is only loaded
+  // outside Europe; the opt-outs above cover it too.
+  if (!storesNothing && location.hostname === "epub-read-aloud.agents1440.com") {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    var tagManager = document.createElement("script");
+    tagManager.async = true;
+    tagManager.src = "https://www.googletagmanager.com/gtm.js?id=GTM-TCPFGJXM";
+    document.head.appendChild(tagManager);
+  }
 
   var options = {
     serverZone: "US",
