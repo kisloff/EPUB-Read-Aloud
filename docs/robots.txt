@@ -1,3 +1,13 @@
+# AI search crawlers: allowed, so the pages can be found and cited in AI answers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 
